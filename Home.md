@@ -1,12 +1,12 @@
 # Walstad and Wagner (2016) Disaggregation Command Line Tool
 
-In the Spring of 2016, Walstad and Wagner [released a paper](http://dx.doi.org/10.1080/00220485.2016.1146104) suggesting that pre-post test delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
+In the Spring of 2016, Walstad and Wagner [released a paper](http://dx.doi.org/10.1080/00220485.2016.1146104) suggesting that the pre-post test delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
 
-WW_out is a command line tool that makes this disaggregation easy.  It uses a four CSV files to generate outcomes by question and student.  The first file specifies the mapping between the assessment questions and their location on the pre and post test.  The second file is a list of student IDs to use in the assessment.  Finally, the last two files are the scantron files as routinely received from the testing center.
+WW_out is a command line tool that makes this disaggregation easy.  It uses four CSV files to generate outcomes by question and student.  The first file specifies the mapping between the assessment questions and their locations on the pre and post test.  The second file is a list of student IDs to use in the assessment.  Finally, the last two files are the scantron files as routinely received from the testing center.
 
 ## Software Builds
 
-To make the use of this software easy, I've provided two re-built versions of the software: one for Windows and one for Mac:
+To make the use of this software easy, I've provided two pre-built versions of the software: one for Windows and one for Mac:
 
 1. [Windows](http://downloads.bensresearch.com/ww_out_win.zip)
 2. [Mac](http://downloads.bensresearch.com/ww_out_mac.zip)
@@ -19,10 +19,10 @@ Using the sample data files, we can walk through the process of running the comm
 
 ### Scantron Format
 
-The software assumes the two exam files have the following characteristics:
+The software assumes the two exam/scantron files have the following characteristics:
 
 1. The first row is the answer key
-2. The second column is the student name
+2. The second column is the student ID
 3. The third column of the first row specifies the number of questions
 4. The fourth column and higher are the student answers
 
@@ -40,5 +40,11 @@ Mac:
 
 `./ww_out -a "assessment_questions.csv" -p "exam1.csv" -f "exam2.csv" -s "students.csv" `
 
-In both cases, I've assumed that the data files and the program are in the same directory and you have navigated to that directory in the command line window.
+I've assumed that the data files and the program are in the same directory and you have navigated to that directory in the command line window.  -a specifies the file containing the mapping between the assessment questions and the two exams.  -p specifies the CSV file containing the pre-test in the scantron format. -f indicates the file with the post-test in the scantron format.   Finally, -s indicates the file with the list of student IDs.
+
+Running this command will result in three files:
+
+1. Walstad_Wagner_types.csv - The disaggregated outcomes by assessment question number
+2. Questions_output.csv - Performance by assessment question on each exam
+3. Student_output.csv - Individual student performance on each exam
    
