@@ -1,6 +1,6 @@
-# Walstad and Wagner (2016) Disaggregation Command Line Tool
+# Walstad and Wagner (2016) Pretest/Posttest Disaggregation Command Line Tool
 
-In the Spring of 2016, Walstad and Wagner [released a paper](http://dx.doi.org/10.1080/00220485.2016.1146104) suggesting that the pre-post test delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
+In the Spring of 2016, Walstad and Wagner [released a paper](http://dx.doi.org/10.1080/00220485.2016.1146104) suggesting that the pretest/posttest delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
 
 WW_out is a command line tool that makes this disaggregation easy.  It uses four CSV files to generate outcomes by question and student.  The first file specifies the mapping between the assessment questions and their locations on the pre and post test.  The second file is a list of student IDs to use in the assessment.  Finally, the last two files are the scantron files as routinely received from the testing center.
 
@@ -15,7 +15,7 @@ Additionally, I've provided [four example CSV files here](http://downloads.bensr
 
 ## Usage Instructions
 
-Using the sample data files, we can walk through the process of running the command line software.  The zip file contains four data files.  Exams 1 and 2 are the scantron raw format.  For the purposes of the fake files, I've made up some students with responses.  Students.csv is simply a list of student IDs to use in the assessment process.  In many cases you might simply copy the ids from one of the exams, but this allows you to analyze a subset of the students.  Finally, assessment_questions.csv contains the question numbers for each of the questions you wish to analyze.  The first column is the assessment question ID. The column Exam1 specifies which number question it appeared on the first exam (or pre-test); Exam 2 specifies where it appeared on the second exam.  This way, the question positions on each exam don't have to match.
+Using the sample data files, we can walk through the process of running the command line software.  The zip file contains four data files.  Exams 1 and 2 are the scantron raw format.  For the purposes of the fake files, I've made up some students with responses.  Students.csv is simply a list of student IDs to use in the assessment process.  In many cases you might simply copy the IDs from one of the exams. However, this feature allows you to analyze a subset of the students such as majors.  Finally, assessment_questions.csv contains the question numbers for each of the questions you wish to analyze.  The first column is the assessment question ID. The column Exam1 specifies which number the question appeared on the first exam (or pre-test); Exam 2 specifies where it appeared on the second exam.  This way, the question positions on each exam don't have to match.
 
 ### Scantron Format
 
@@ -45,6 +45,6 @@ I've assumed that the data files and the program are in the same directory and y
 Running this command will result in three files:
 
 1. Walstad_Wagner_types.csv - The disaggregated outcomes by assessment question number
-2. Questions_output.csv - Performance by assessment question on each exam
-3. Student_output.csv - Individual student performance on each exam
+2. Questions_output.csv - Outcomes by assessment question on each exam
+3. Student_output.csv - Individual student performance on assessment questions on each exam
    
