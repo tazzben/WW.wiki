@@ -1,6 +1,6 @@
 # Walstad and Wagner (2016) Disaggregation Command Line Tool
 
-In the Spring of 2016, Walstad and Wagner released a paper suggesting that pre-post test delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
+In the Spring of 2016, Walstad and Wagner [released a paper](http://dx.doi.org/10.1080/00220485.2016.1146104) suggesting that pre-post test delta is insufficient in assessing learning outcomes.  However, performing such a disaggregation is time intensive, especially if the questions appear in a different location (or order) on the pre and post test.
 
 WW_out is a command line tool that makes this disaggregation easy.  It uses a four CSV files to generate outcomes by question and student.  The first file specifies the mapping between the assessment questions and their location on the pre and post test.  The second file is a list of student IDs to use in the assessment.  Finally, the last two files are the scantron files as routinely received from the testing center.
 
@@ -12,4 +12,33 @@ To make the use of this software easy, I've provided two re-built versions of th
 2. [Mac](http://downloads.bensresearch.com/ww_out_mac.zip)
 
 Additionally, I've provided [four example CSV files here](http://downloads.bensresearch.com/ww_data.zip). 
+
+## Usage Instructions
+
+Using the sample data files, we can walk through the process of running the command line software.  The zip file contains four data files.  Exams 1 and 2 are the scantron raw format.  For the purposes of the fake files, I've made up some students with responses.  Students.csv is simply a list of student IDs to use in the assessment process.  In many cases you might simply copy the ids from one of the exams, but this allows you to analyze a subset of the students.  Finally, assessment_questions.csv contains the question numbers for each of the questions you wish to analyze.  The first column is the assessment question ID. The column Exam1 specifies which number question it appeared on the first exam (or pre-test); Exam 2 specifies where it appeared on the second exam.  This way, the question positions on each exam don't have to match.
+
+### Scantron Format
+
+The software assumes the two exam files have the following characteristics:
+
+1. The first row is the answer key
+2. The second column is the student name
+3. The third column of the first row specifies the number of questions
+4. The fourth column and higher are the student answers
+
+The software will compare the answer key (first row) to each students answer thereby determining if the student correctly answered the question.
+
+### Running the Program
+
+From the terminal or command line window, type the following:
+
+Windows:
+
+`ww_out -a "assessment_questions.csv" -p "exam1.csv" -f "exam2.csv" -s "students.csv"`
+
+Mac:
+
+`./ww_out -a "assessment_questions.csv" -p "exam1.csv" -f "exam2.csv" -s "students.csv" `
+
+In both cases, I've assumed that the data files and the program are in the same directory and you have navigated to that directory in the command line window.
    
