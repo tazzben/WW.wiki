@@ -28,7 +28,23 @@ The software assumes the two exam/scantron files have the following characterist
 
 The software will compare the answer key (first row) to each students answer thereby determining if the student correctly answered the question.
 
+### Preparing to run the Program
+
+WW_out is a command line program that can be run from the command line of Windows or Mac OS X.  The first step to running the program is to locate both the executable file for your platform and the data files in the same directory (folder).  For instance, let's assume you've created a directory named "WW" on your desktop.  Using the extraction tool of your choice, you would copy the file "WW_out" and all assessment files to that folder.  With that, you should start you command prompt program.  In Windows you can start the command prompt by typing "CMD" into the Windows search box.  On the Mac, you can type "Terminal" into Spotlight Search.
+
 ### Running the Program
+
+To run the program, you first must navigate to the folder containing both the program and your assessment files.  Using the example above, you can navigate using the following commands:
+
+Windows:
+
+`cd %HOMEPATH%`
+`cd Desktop\WW`
+
+Mac:
+
+`cd ~`
+`cd Desktop/WW`
 
 From the terminal or command line window, type the following:
 
@@ -45,6 +61,6 @@ I've assumed that the data files and the program are in the same directory and y
 Running this command will result in three files:
 
 1. Walstad_Wagner_types.csv - The disaggregated outcomes by assessment question number
-2. Questions_output.csv - Outcomes by assessment question on each exam
-3. Student_output.csv - Individual student performance on assessment questions on each exam
-   
+2. Walstad_Wagner_types_by_student.csv - The disaggregated outcomes by student ID
+3. Questions_output.csv - Outcomes by assessment question on each exam
+4. Student_output.csv - Individual student performance on assessment questions on each exam
