@@ -39,11 +39,13 @@ To run the program, you first must navigate to the directory containing both the
 Windows:
 
 `cd %HOMEPATH%`
+
 `cd Desktop\WW`
 
 Mac:
 
 `cd ~`
+
 `cd Desktop/WW`
 
 To run the program, from the terminal or command line window, type the following:
