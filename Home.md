@@ -30,11 +30,11 @@ The software will compare the answer key (first row) to each students answer the
 
 ### Preparing to run the Program
 
-WW_out is a command line program that can be run from the command line of Windows or Mac OS X.  The first step to running the program is to locate both the executable file for your platform and the data files in the same directory (folder).  For instance, let's assume you've created a directory named "WW" on your desktop.  Using the extraction tool of your choice, you would copy the file "WW_out" and all assessment files to that folder.  With that, you should start you command prompt program.  In Windows you can start the command prompt by typing "CMD" into the Windows search box.  On the Mac, you can type "Terminal" into Spotlight Search.
+WW_out is a command line program that can be run from the command prompt of Windows or terminal of Mac OS X.  The first step to running the program is to place both the executable file for your platform and the data files in the same directory (folder).  For instance, let's assume you've created a directory named "WW" on your desktop.  Using the extraction tool of your choice, you would copy the file "WW_out" and all assessment files to that folder.  With that, you should start your terminal program.  In Windows you can start the command prompt by typing "CMD" into the Windows search box.  On the Mac, you can type "Terminal" into Spotlight Search.
 
 ### Running the Program
 
-To run the program, you first must navigate to the folder containing both the program and your assessment files.  Using the example above, you can navigate using the following commands:
+To run the program, you first must navigate to the directory containing both the program and your assessment files.  Suppose you have a directory on your desktop named "WW" with both the program and assessment files, you could navigate to that folder using the following commands:
 
 Windows:
 
@@ -46,7 +46,7 @@ Mac:
 `cd ~`
 `cd Desktop/WW`
 
-From the terminal or command line window, type the following:
+To run the program, from the terminal or command line window, type the following:
 
 Windows:
 
@@ -56,9 +56,9 @@ Mac:
 
 `./ww_out -a "assessment_questions.csv" -p "exam1.csv" -f "exam2.csv" -s "students.csv" `
 
-I've assumed that the data files and the program are in the same directory and you have navigated to that directory in the command line window.  -a specifies the file containing the mapping between the assessment questions and the two exams.  -p specifies the CSV file containing the pre-test in the scantron format. -f indicates the file with the post-test in the scantron format.   Finally, -s indicates the file with the list of student IDs.
+"-a" specifies the file containing the mapping between the assessment questions and the two exams.  "-p" specifies the CSV file containing the pre-test in the scantron format. "-f" indicates the file with the post-test in the scantron format.   Finally, "-s" indicates the file with the list of student IDs.
 
-Running this command will result in three files:
+Running this command will result in four files:
 
 1. Walstad_Wagner_types.csv - The disaggregated outcomes by assessment question number
 2. Walstad_Wagner_types_by_student.csv - The disaggregated outcomes by student ID
